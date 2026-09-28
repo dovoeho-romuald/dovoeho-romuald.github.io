@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Portfolio de Romuald Dovoeho, étudiant en Internet industriel des objets (IIoT) au CCNB : 9 projets ESP32, Arduino, MQTT, Python et Node.js.">
+<meta property="og:title" content="Romuald Dovoeho · Portfolio IoT">
+<meta property="og:description" content="9 projets IoT de première année au CCNB : ESP32, MQTT, capteurs, cloud et apprentissage automatique.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dovoeho-romuald.github.io/">
+<meta property="og:image" content="https://dovoeho-romuald.github.io/apercu.png">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Romuald Dovoeho · Portfolio IoT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EEF2F0; --surface:#FFFFFF; --surface-2:#F6F8F7; --ink:#13201C; --muted:#5A6A65; --line:#D3DCD8;
+  --copper:#A9562A; --copper-soft:#F3E3D8; --teal:#1D6B62; --teal-soft:#DCEEEA; --ok:#2E7D4F;
+  --display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1614; --surface:#15201D; --surface-2:#1A2724; --ink:#E3ECE8; --muted:#94A6A0; --line:#2A3A36;
+    --copper:#E28D57; --copper-soft:#3A2619; --teal:#5DBBAE; --teal-soft:#16332F; --ok:#6CCB93;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1614; --surface:#15201D; --surface-2:#1A2724; --ink:#E3ECE8; --muted:#94A6A0; --line:#2A3A36;
+  --copper:#E28D57; --copper-soft:#3A2619; --teal:#5DBBAE; --teal-soft:#16332F; --ok:#6CCB93;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;padding-inline:16px;padding-block:28px 56px}
+.wrap{max-width:1180px;margin-inline:auto;display:grid;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--copper);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.01em}
+.label{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+/* Header */
+header.top{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.who h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:700;letter-spacing:-.01em}
+.who h1 span{color:var(--copper)}
+.role{font-size:1.15rem;color:var(--muted);margin:10px 0 0;max-width:60ch}
+.contact{display:grid;gap:8px;justify-items:end;text-align:right}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.78rem;padding:6px 12px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.links{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.links a{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.email{font-family:var(--mono);font-size:.85rem;color:var(--ink);user-select:all}
+
+/* KPI strip */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.kpi{padding:18px 20px;display:grid;gap:4px}
+.kpi + .kpi{border-left:1px solid var(--line)}
+.kpi b{font-family:var(--display);font-size:2.3rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.kpi b small{font-size:1rem;color:var(--muted);font-weight:500;margin-left:4px}
+
+/* Panels */
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:28px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:grid;gap:16px;align-content:start;min-width:0}
+.panel h2{font-size:1.45rem;font-weight:600}
+.panel header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+
+/* Timeline */
+.tl-scroll{overflow-x:auto}
+.tl{min-width:560px;display:grid;grid-template-columns:190px repeat(8,1fr);row-gap:6px;font-size:.85rem}
+.tl .m{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid var(--line);text-align:center}
+.tl .m.first{text-align:left}
+.tl .name{padding-right:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);align-self:center}
+.tl .bar{height:14px;align-self:center;border-radius:3px;background:var(--teal);opacity:.85}
+.tl .bar.feat{background:var(--copper);opacity:1}
+.tl .cell{background:repeating-linear-gradient(90deg,transparent 0 calc(100% - 1px),var(--line) calc(100% - 1px) 100%)}
+
+/* Skills */
+.skills{display:grid;gap:9px}
+.sk{display:grid;grid-template-columns:118px 1fr 22px;gap:10px;align-items:center;font-size:.9rem}
+.sk .track{height:8px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.sk .fill{height:100%;background:var(--teal);border-radius:4px}
+.sk .n{font-family:var(--mono);font-size:.78rem;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 .88rem var(--body);padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover{border-color:var(--teal)}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:grid;gap:12px;align-content:start}
+.card.feat{grid-column:1 / -1;border-color:var(--copper);background:linear-gradient(0deg,var(--surface),var(--surface)) padding-box}
+.card .topic{font-family:var(--mono);font-size:.72rem;color:var(--muted);word-break:break-all}
+.card .topic em{font-style:normal;color:var(--copper)}
+.card h3{font-size:1.35rem;font-weight:600}
+.card.feat h3{font-size:1.7rem}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font-family:var(--mono);font-size:.72rem;padding:3px 9px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.pill.cat{background:var(--teal-soft);border-color:transparent;color:var(--teal)}
+.pill.team{background:var(--copper-soft);border-color:transparent;color:var(--copper)}
+.readout{display:flex;gap:18px;flex-wrap:wrap;padding:10px 12px;border-radius:6px;background:var(--surface-2);border:1px dashed var(--line)}
+.readout div{display:grid}
+.readout b{font-family:var(--mono);font-size:1rem;font-weight:500;font-variant-numeric:tabular-nums}
+.readout span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono)}
+.card p{margin:0;color:var(--muted);max-width:70ch}
+.stack{display:flex;gap:6px;flex-wrap:wrap}
+.stack span{font-size:.8rem;padding:2px 8px;border-radius:4px;border:1px solid var(--line)}
+details summary{cursor:pointer;font-weight:600;color:var(--teal);list-style:none;display:inline-flex;gap:6px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--mono);width:1ch}
+details[open] summary::before{content:"−"}
+details ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;max-width:75ch}
+.card.feat .featgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+.card .repo{font-family:var(--mono);font-size:.82rem}
+
+/* Architecture diagram */
+.arch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:.76rem}
+.arch .node{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2)}
+.arch .node.hl{border-color:var(--copper);color:var(--copper)}
+.arch .wire{color:var(--muted)}
+
+/* Education */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.edu .panel{gap:6px}
+.edu h3{font-size:1.15rem;font-weight:600}
+.edu .yr{font-family:var(--mono);font-size:.78rem;color:var(--copper)}
+.edu p{margin:0;color:var(--muted);font-size:.92rem}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.empty{color:var(--muted);font-style:italic}
+
+@media (max-width:900px){
+  .grid2,.edu{grid-template-columns:1fr}
+  .card.feat .featgrid{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  header.top{grid-template-columns:1fr}
+  .contact{justify-items:start;text-align:left}
+  .links{justify-content:flex-start}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(3){border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--line)}
+  .projects{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:no-preference){
+  .card{transition:border-color .15s, transform .15s}
+  .card:hover{transform:translateY(-2px)}
+}
+</style>
+
+</head><body>
+<div class="wrap">
+  <header class="top">
+    <div class="who">
+      <div class="label">Portfolio · Internet industriel des objets</div>
+      <h1>Romuald <span>Dovoeho</span></h1>
+      <p class="role">Étudiant en 2e année d'Internet industriel des objets (IIoT) au CCNB, campus de Bathurst. Je conçois des systèmes connectés, du capteur jusqu'au tableau de bord.</p>
+    </div>
+    <div class="contact">
+      <span class="status"><i></i>Disponible · stage ou emploi étudiant</span>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/romuald-dovoeho-aaba40327" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/dovoeho-romuald" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <span class="email">dovoeho@gmail.com</span>
+      <span class="mono" style="color:var(--muted)">Bathurst, N.-B., Canada</span>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Résumé">
+    <div class="kpi"><span class="label">Projets 1re année</span><b id="k-proj">8</b></div>
+    <div class="kpi"><span class="label">Période</span><b>8<small>mois</small></b><span class="mono" style="color:var(--muted)">sept. 2025 → avr. 2026</span></div>
+    <div class="kpi"><span class="label">Technologies</span><b id="k-tech">0</b></div>
+    <div class="kpi"><span class="label">Projets d'équipe</span><b id="k-team">0</b></div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel" aria-labelledby="h-tl">
+      <header><h2 id="h-tl">Chronologie de la 1re année</h2><span class="label">Année collégiale 2025‑2026</span></header>
+      <div class="tl-scroll"><div class="tl" id="timeline"></div></div>
+    </section>
+    <section class="panel" aria-labelledby="h-sk">
+      <header><h2 id="h-sk">Technologies utilisées</h2><span class="label">Nb de projets</span></header>
+      <div class="skills" id="skills"></div>
+    </section>
+  </div>
+
+  <section style="display:grid;gap:16px" aria-labelledby="h-pr">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
+      <h2 id="h-pr" style="font-size:2rem;font-weight:600">Projets</h2>
+      <div class="filters" id="filters" role="toolbar" aria-label="Filtrer les projets"></div>
+    </div>
+    <div class="projects" id="projects"></div>
+  </section>
+
+  <section style="display:grid;gap:16px" aria-labelledby="h-edu">
+    <h2 id="h-edu" style="font-size:2rem;font-weight:600">Formation</h2>
+    <div class="edu">
+      <div class="panel"><span class="yr">2025 → 2027</span><h3>Collège communautaire du Nouveau‑Brunswick (CCNB)</h3><p>Diplôme collégial · Internet industriel des objets (IIoT) · Bathurst, N.-B.</p></div>
+      <div class="panel"><span class="yr">Bénin</span><h3>Centre de Formation Professionnelle des Métiers Libéraux</h3><p>Diplôme professionnel · Génie informatique, maintenance et réseaux</p></div>
+      <div class="panel"><span class="yr">2021</span><h3>CEG Akpakpa Centre</h3><p>Baccalauréat · Cotonou, Bénin</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Romuald Dovoeho · Portfolio IoT</span>
+    <span class="mono">Langues : français (courant) · anglais (intermédiaire)</span>
+  </footer>
+</div>
+
+<script>
+(()=>{
+const MONTHS=["sept.","oct.","nov.","déc.","janv.","févr.","mars","avr."];
+// index de mois : 0 = sept. 2025 ... 7 = avr. 2026
+const P=[
+ {slug:"surveillance-env",feat:true,title:"Surveillance environnementale IoT",sub:"ESP32 connecté au cloud",from:6,to:7,cats:["Embarqué","Réseaux & protocoles"],
+  readout:[["4","mesures"],["5 s","rafraîchissement"],["HTTPS","transport"],["OLED","affichage local"]],
+  desc:"Un ESP32 interroge une API Node.js déployée dans le cloud, calcule un statut NORMAL ou DANGER et l'affiche sur écran OLED, avec une LED d'alerte et un tableau de bord web embarqué.",
+  stack:["ESP32","C++","PlatformIO","Node.js","Express","API REST","JSON","HTML","Bootstrap","Git"],
+  points:["Requêtes HTTPS vers une API Express hébergée sur Render : température, humidité, bruit et mouvement","Analyse du JSON avec ArduinoJson et calcul automatique du statut","Écran OLED SSD1306 en I2C et LED d'alerte en cas de danger","Tableau de bord HTML/Bootstrap servi depuis la mémoire SPIFFS de l'ESP32","Boucle non bloquante (millis) et identifiants Wi-Fi gardés hors du dépôt Git"],
+  repo:"https://github.com/dovoeho-romuald/Surveillance-environnementale"},
+ {slug:"supervision-locaux",title:"Supervision IoT des locaux du CCNB",sub:"Gestion de projet",from:0,to:1,team:true,cats:["Gestion de projet","Réseaux & protocoles"],
+  readout:[["120","capteurs prévus"],["8","tâches au Gantt"],["3","types de capteurs"]],
+  desc:"Conception en équipe d'une solution de surveillance de la température, de l'humidité et du monoxyde de carbone dans des locaux.",
+  stack:["Gestion de projet","MQTT","Node-RED","ESP32","DHT22","DS18B20","MQ-7"],
+  points:["Charte de projet : objectifs, portée, risques, coûts, jalons et livrables","Diagramme de Gantt : analyse, conception, développement, installation, tests et livraison","Architecture : capteurs → ESP32 → MQTT → Node-RED → tableau de bord"]},
+ {slug:"occupation-ml",title:"Prédiction de l'occupation des salles",sub:"Apprentissage automatique",from:6,to:7,team:true,cats:["Données"],
+  readout:[["0,87","R²"],["0,16","RMSE"],["2 665","observations"]],
+  desc:"Prédire si une salle est occupée à partir des mesures de capteurs, pour des bâtiments intelligents et économes en énergie.",
+  stack:["Python","pandas","scikit-learn","Jupyter","Excel"],
+  points:["Jeu de données : température, humidité, lumière, CO2 et ratio d'humidité","Étude des corrélations : la lumière et le CO2 sont les meilleurs indicateurs","Régression linéaire, séparation 80 % entraînement / 20 % test, validation croisée","Présentation des résultats et des usages : détection automatique, économies d'énergie"]},
+ {slug:"jardin-connecte",title:"Jardin connecté",sub:"Arrosage automatique sur ESP32",from:6,to:6,team:true,cats:["Embarqué","Électronique"],
+  readout:[["4","capteurs"],["1","pompe sur relais"],["3","étudiants"]],
+  desc:"Projet d'équipe qui automatise l'arrosage des plantes, évite le gaspillage d'eau et assure le suivi des conditions de culture.",
+  stack:["ESP32","C++","ESP-NOW","Wi-Fi","SHT40","DFRobot","Relais","Électronique"],
+  points:["Problème de départ : arrosage manuel, gaspillage d'eau, aucun suivi des plantes","Capteurs : température et humidité de l'air (SHT40), humidité du sol, lumière ambiante (DFRobot) et mouvement (E18-T3P1)","La pompe à eau s'active par relais selon l'analyse des mesures","Envoi des données en Wi-Fi et ESP-NOW, avec accès protégé","Schéma de branchement, démonstration en direct et présentation en équipe"]},
+ {slug:"espnow-ota-rtos",title:"ESP-NOW, mises à jour OTA et FreeRTOS",sub:"Fonctions avancées de l'ESP32",from:5,to:6,cats:["Embarqué","Réseaux & protocoles"],
+  readout:[["2","ESP32 appairés"],["2","cœurs utilisés"],["OTA","mise à jour"]],
+  desc:"Communication sans fil pair-à-pair, mise à jour du micrologiciel à distance et multitâche temps réel.",
+  stack:["ESP32","C++","ESP-NOW","OTA","FreeRTOS","I2C","mDNS"],
+  points:["ESP-NOW : émetteur et récepteur sans routeur, avec accusé d'envoi","OTA : page web protégée par identifiant pour téléverser un nouveau firmware","FreeRTOS : tâches parallèles épinglées sur chaque cœur","Affichage OLED en I2C"]},
+ {slug:"web-embarque",title:"Serveurs web embarqués",sub:"Contrôle à distance sur ESP32",from:5,to:6,cats:["Embarqué","Web"],
+  readout:[["GPIO 26/27","sorties pilotées"],["SPIFFS","fichiers web"],["AJAX","mise à jour"]],
+  desc:"Des interfaces web hébergées directement sur le microcontrôleur pour piloter du matériel depuis un navigateur.",
+  stack:["ESP32","Arduino","C++","HTML","JavaScript","AJAX","SPIFFS"],
+  points:["Serveur web qui allume et éteint des sorties à distance","Serveur asynchrone (ESPAsyncWebServer) avec pages stockées dans SPIFFS","Requêtes AJAX pour rafraîchir les données sans recharger la page","Pilotage d'un Arduino depuis une page HTML"]},
+ {slug:"mqtt",title:"Messagerie IoT avec MQTT",sub:"Arduino, ESP32 et Python",from:1,to:7,cats:["Réseaux & protocoles"],
+  readout:[["1883","port broker"],["pub/sub","modèle"],["DHT11","capteur"]],
+  desc:"Faire communiquer des objets connectés avec le protocole MQTT et analyser le trafic réseau.",
+  stack:["MQTT","Mosquitto","Python","paho-mqtt","Arduino","ESP32","Wireshark","MQTT Explorer"],
+  points:["Clients Publisher et Subscriber en Python","ESP32 + DHT11 qui publie température et humidité","Envoi MQTT authentifié depuis Arduino","Capture et analyse du trafic ARP et MQTT dans Wireshark"]},
+ {slug:"feux-circulation",title:"Feux de circulation orientés objet",sub:"C++ sur microcontrôleur",from:4,to:5,cats:["Embarqué"],
+  readout:[["3","états par feu"],["0","appel à delay()"]],
+  desc:"Un contrôleur de feux de signalisation structuré en classes réutilisables.",
+  stack:["C++","POO","Arduino","PlatformIO"],
+  points:["Classe Feu (rouge, jaune, vert) réutilisable pour plusieurs intersections","Classe Timer maison pour une temporisation non bloquante","Code découpé en modules .h / .cpp"]},
+ {slug:"labos-mesure",title:"Laboratoires de mesure et d'actionneurs",sub:"Capteurs, moteurs et instrumentation",from:4,to:7,cats:["Électronique","Données"],
+  readout:[["SPC","contrôle statistique"],["PWM","commande"],["OneWire","DS18B20"]],
+  desc:"Travaux pratiques sur la mesure, les capteurs et la commande d'actionneurs.",
+  stack:["Arduino","ESP32","C++","Électronique","Excel"],
+  points:["Échantillonnage, quantification, limites d'un système de mesure, impédance et bruit","Contrôle statistique de processus appliqué à la température","Capteurs : DS18B20, DHT11, effet Hall, potentiomètres, multi-boutons analogiques","Actionneurs : servomoteur, moteurs CC et pas-à-pas, relais, transistor TIP41, LED RGB","Interruptions, anti-rebond, PWM, et un TP de contrôle de la ventilation"]}
+];
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// KPIs
+const techCount={};P.forEach(p=>p.stack.forEach(t=>techCount[t]=(techCount[t]||0)+1));
+document.getElementById("k-tech").textContent=Object.keys(techCount).length;
+document.getElementById("k-team").textContent=P.filter(p=>p.team).length;
+document.getElementById("k-proj").textContent=P.length;
+
+// Timeline, dans l'ordre chronologique
+const tl=document.getElementById("timeline");
+let h='<div class="m first">Projet</div>'+MONTHS.map(m=>`<div class="m">${m}</div>`).join("");
+[...P].sort((a,b)=>a.from-b.from||a.to-b.to).forEach(p=>{
+  h+=`<div class="name" title="${esc(p.title)}">${esc(p.title)}</div>`;
+  if(p.from>0)h+=`<div class="cell" style="grid-column:span ${p.from}"></div>`;
+  h+=`<div class="bar${p.feat?" feat":""}" style="grid-column:span ${p.to-p.from+1}" title="${MONTHS[p.from]} → ${MONTHS[p.to]}"></div>`;
+  if(p.to<7)h+=`<div class="cell" style="grid-column:span ${7-p.to}"></div>`;
+});
+tl.innerHTML=h;
+
+// Skills : les 10 technologies les plus utilisées
+const topTech=Object.entries(techCount).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,10);
+const max=topTech[0][1];
+document.getElementById("skills").innerHTML=topTech.map(([t,n])=>`<div class="sk"><span>${esc(t)}</span><div class="track"><div class="fill" style="width:${n/max*100}%"></div></div><span class="n">${n}</span></div>`).join("");
+
+// Filters
+const cats=["Tous",...new Set(P.flatMap(p=>p.cats))];
+let active="Tous";
+try{const s=localStorage.getItem("rd-filter");if(s&&cats.includes(s))active=s}catch(e){}
+const fEl=document.getElementById("filters");
+function renderFilters(){fEl.innerHTML=cats.map((c,i)=>`<button type="button" class="chip" id="f-${i}" aria-pressed="${c===active}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+fEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;active=b.dataset.c;try{localStorage.setItem("rd-filter",active)}catch(err){}renderFilters();renderProjects()});
+
+// Projects
+const range=p=>p.from===p.to?`${MONTHS[p.from]} ${p.from<4?2025:2026}`:`${MONTHS[p.from]} ${p.from<4?2025:2026} – ${MONTHS[p.to]} ${p.to<4?2025:2026}`;
+function card(p){
+  const ro=`<div class="readout">${p.readout.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>`;
+  const meta=`<div class="meta"><span class="pill">${range(p)}</span>${p.cats.map(c=>`<span class="pill cat">${esc(c)}</span>`).join("")}${p.team?'<span class="pill team">Équipe</span>':""}</div>`;
+  const stack=`<div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join("")}</div>`;
+  const det=`<details${p.feat?" open":""}><summary>Détails du projet</summary><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`;
+  const repo=p.repo?`<a class="repo" href="${p.repo}" target="_blank" rel="noopener">Code source sur GitHub →</a>`:"";
+  const topic=`<div class="topic">ccnb/iiot/2025-26/<em>${p.slug}</em></div>`;
+  if(p.feat){
+    const arch=`<div class="arch" aria-label="Architecture"><span class="node">Capteurs</span><span class="wire">→</span><span class="node">API Node.js (cloud)</span><span class="wire">⇄ HTTPS</span><span class="node hl">ESP32</span><span class="wire">→</span><span class="node">OLED + LED</span><span class="wire">·</span><span class="node">Tableau de bord web</span></div>`;
+    return `<article class="card feat">${topic}<div class="featgrid"><div style="display:grid;gap:12px;align-content:start"><div class="label" style="color:var(--copper)">Projet phare</div><h3>${esc(p.title)} <span style="color:var(--muted);font-weight:500">· ${esc(p.sub)}</span></h3>${meta}<p>${esc(p.desc)}</p>${arch}${stack}${repo}</div><div style="display:grid;gap:12px;align-content:start">${ro}${det}</div></div></article>`;
+  }
+  return `<article class="card">${topic}<h3>${esc(p.title)}</h3><div class="mono" style="color:var(--muted);margin-top:-6px">${esc(p.sub)}</div>${meta}${ro}<p>${esc(p.desc)}</p>${stack}${det}${repo}</article>`;
+}
+function renderProjects(){
+  const list=P.filter(p=>active==="Tous"||p.cats.includes(active));
+  document.getElementById("projects").innerHTML=list.length?list.map(card).join(""):'<p class="empty">Aucun projet dans cette catégorie.</p>';
+}
+renderFilters();renderProjects();
+})();
+</script>
+
+</body>
+</html>
