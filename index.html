@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Portfolio de Romuald Dovoeho, étudiant en Internet industriel des objets (IIoT) au CCNB : 13 projets ESP32, LoRaWAN, MQTT, Node-RED, Django, ThingsBoard et AWS IoT.">
+<meta name="description" content="Portfolio de Romuald Dovoeho, étudiant en Internet des objets (IoT) au CCNB : 13 projets ESP32, LoRaWAN, MQTT, Node-RED, Django, ThingsBoard et AWS IoT.">
 <meta property="og:title" content="Romuald Dovoeho · Portfolio IoT">
 <meta property="og:description" content="13 projets IoT réalisés au CCNB : santé connectée, station de soudage intelligente, LoRaWAN, ThingsBoard, AWS IoT, ESP32 et MQTT.">
 <meta property="og:type" content="website">
@@ -156,9 +156,9 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
 <div class="wrap">
   <header class="top">
     <div class="who">
-      <div class="label">Portfolio · Internet industriel des objets</div>
+      <div class="label">Portfolio · Internet des objets</div>
       <h1>Romuald <span>Dovoeho</span></h1>
-      <p class="role">Étudiant en 2e année d'Internet industriel des objets (IIoT) au CCNB, campus de Bathurst. Je conçois des systèmes connectés complets, du capteur jusqu'au tableau de bord.</p>
+      <p class="role">Étudiant en 2e année d'Internet des objets (IoT) au CCNB, campus de Bathurst. Je conçois des systèmes connectés complets, du capteur jusqu'au tableau de bord.</p>
     </div>
     <div class="contact">
       <span class="status"><i></i>Disponible · stage ou emploi étudiant</span>
@@ -200,7 +200,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   <section style="display:grid;gap:16px" aria-labelledby="h-edu">
     <h2 id="h-edu" style="font-size:2rem;font-weight:600">Formation</h2>
     <div class="edu">
-      <div class="panel"><span class="yr">2025 → 2027</span><h3>Collège communautaire du Nouveau‑Brunswick (CCNB)</h3><p>Diplôme collégial · Internet industriel des objets (IIoT) · Bathurst, N.-B.</p></div>
+      <div class="panel"><span class="yr">2025 → 2027</span><h3>Collège communautaire du Nouveau‑Brunswick (CCNB)</h3><p>Diplôme collégial · Internet des objets (IoT) · Bathurst, N.-B.</p></div>
       <div class="panel"><span class="yr">Bénin</span><h3>Centre de Formation Professionnelle des Métiers Libéraux</h3><p>Diplôme professionnel · Génie informatique, maintenance et réseaux</p></div>
       <div class="panel"><span class="yr">2021</span><h3>CEG Akpakpa Centre</h3><p>Baccalauréat · Cotonou, Bénin</p></div>
     </div>
@@ -235,7 +235,7 @@ const P=[
   desc:"Une station de soudage qui compte les entrées et sorties, vérifie le port des lunettes de protection et peut couper le courant. Mon rôle : intégrateur du système.",
   stack:["LoRaWAN","The Things Network","MQTT","Mosquitto","Node-RED","Raspberry Pi","ESP32","ESP32-CAM","Edge Impulse","MKR WAN 1310","Kasa","Alexa"],
   points:["Comptage des entrées et sorties avec 4 lasers et un ESP32 ; une ESP32-CAM vérifie le port des lunettes avec un modèle d'IA (Edge Impulse)","Capteurs de porte, DHT22, lumière et mouvement sur Arduino MKR WAN 1310, transmis par LoRaWAN via The Things Network","Raspberry Pi avec Mosquitto et Node-RED, qui reçoit toutes les données et prend les décisions","Coupure du courant par prises Kasa et annonces vocales avec Alexa à chaque passage","Mon rôle : enregistrement de toutes les cartes LoRaWAN de la classe dans mon application TTN, lien TTN → Node-RED, flows Node-RED, intégration d'Alexa et des prises Kasa"]},
- {slug:"thingsboard",title:"Supervision IIoT avec ThingsBoard",sub:"Raspberry Pi + ESP32",from:13,to:13,cats:["Plateformes IoT"],
+ {slug:"thingsboard",title:"Supervision IoT avec ThingsBoard",sub:"Raspberry Pi + ESP32",from:13,to:13,cats:["Plateformes IoT"],
   readout:[["5","appareils"],["RPC","commande de l'ESP32"],["SMTP","alarmes par courriel"]],
   desc:"Déploiement de ThingsBoard CE sur un Raspberry Pi et supervision d'un campus du CCNB modélisé en actifs et en appareils.",
   stack:["ThingsBoard","Raspberry Pi","ESP32","MQTT","Chaînes de règles","SMTP"],
@@ -334,7 +334,7 @@ function card(p){
   const stack=`<div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join("")}</div>`;
   const det=`<details${p.feat?" open":""}><summary>Détails du projet</summary><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`;
   const repo=p.repo?`<a class="repo" href="${p.repo}" target="_blank" rel="noopener">Code source sur GitHub →</a>`:"";
-  const topic=`<div class="topic">ccnb/iiot/${p.from>=12?"2026-27":"2025-26"}/<em>${p.slug}</em></div>`;
+  const topic=`<div class="topic">ccnb/iot/${p.from>=12?"2026-27":"2025-26"}/<em>${p.slug}</em></div>`;
   if(p.feat){
     const arch=p.arch?`<div class="arch" aria-label="Architecture">${p.arch.map(([t,hl],i)=>i%2?`<span class="wire">${esc(t)}</span>`:`<span class="node${hl?" hl":""}">${esc(t)}</span>`).join("")}</div>`:"";
     return `<article class="card feat">${topic}<div class="featgrid"><div style="display:grid;gap:12px;align-content:start"><div class="label" style="color:var(--copper)">Projet phare</div><h3>${esc(p.title)} <span style="color:var(--muted);font-weight:500">· ${esc(p.sub)}</span></h3>${meta}<p>${esc(p.desc)}</p>${arch}${stack}${repo}</div><div style="display:grid;gap:12px;align-content:start">${ro}${det}</div></div></article>`;
