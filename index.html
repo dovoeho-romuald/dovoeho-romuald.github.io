@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Portfolio de Romuald Dovoeho, étudiant en Internet industriel des objets (IIoT) au CCNB : 9 projets ESP32, Arduino, MQTT, Python et Node.js.">
+<meta name="description" content="Portfolio de Romuald Dovoeho, étudiant en Internet industriel des objets (IIoT) au CCNB : 13 projets ESP32, LoRaWAN, MQTT, Node-RED, Django, ThingsBoard et AWS IoT.">
 <meta property="og:title" content="Romuald Dovoeho · Portfolio IoT">
-<meta property="og:description" content="9 projets IoT de première année au CCNB : ESP32, MQTT, capteurs, cloud et apprentissage automatique.">
+<meta property="og:description" content="13 projets IoT réalisés au CCNB : santé connectée, station de soudage intelligente, LoRaWAN, ThingsBoard, AWS IoT, ESP32 et MQTT.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dovoeho-romuald.github.io/">
 <meta property="og:image" content="https://dovoeho-romuald.github.io/apercu.png">
@@ -69,9 +69,10 @@ header.top{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;
 
 /* Timeline */
 .tl-scroll{overflow-x:auto}
-.tl{min-width:560px;display:grid;grid-template-columns:190px repeat(8,1fr);row-gap:6px;font-size:.85rem}
-.tl .m{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid var(--line);text-align:center}
+.tl{min-width:600px;display:grid;grid-template-columns:170px repeat(12,1fr);row-gap:6px;font-size:.85rem}
+.tl .m{font-family:var(--mono);font-size:.62rem;color:var(--muted);text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid var(--line);text-align:center}
 .tl .m.first{text-align:left}
+.tl .m.gap{border-left:2px solid var(--copper);color:var(--copper)}
 .tl .name{padding-right:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);align-self:center}
 .tl .bar{height:14px;align-self:center;border-radius:3px;background:var(--teal);opacity:.85}
 .tl .bar.feat{background:var(--copper);opacity:1}
@@ -157,7 +158,7 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
     <div class="who">
       <div class="label">Portfolio · Internet industriel des objets</div>
       <h1>Romuald <span>Dovoeho</span></h1>
-      <p class="role">Étudiant en 2e année d'Internet industriel des objets (IIoT) au CCNB, campus de Bathurst. Je conçois des systèmes connectés, du capteur jusqu'au tableau de bord.</p>
+      <p class="role">Étudiant en 2e année d'Internet industriel des objets (IIoT) au CCNB, campus de Bathurst. Je conçois des systèmes connectés complets, du capteur jusqu'au tableau de bord.</p>
     </div>
     <div class="contact">
       <span class="status"><i></i>Disponible · stage ou emploi étudiant</span>
@@ -171,15 +172,15 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
   </header>
 
   <section class="kpis" aria-label="Résumé">
-    <div class="kpi"><span class="label">Projets 1re année</span><b id="k-proj">8</b></div>
-    <div class="kpi"><span class="label">Période</span><b>8<small>mois</small></b><span class="mono" style="color:var(--muted)">sept. 2025 → avr. 2026</span></div>
+    <div class="kpi"><span class="label">Projets</span><b id="k-proj">13</b></div>
+    <div class="kpi"><span class="label">Période</span><b>3<small>sessions</small></b><span class="mono" style="color:var(--muted)">sept. 2025 → déc. 2026</span></div>
     <div class="kpi"><span class="label">Technologies</span><b id="k-tech">0</b></div>
     <div class="kpi"><span class="label">Projets d'équipe</span><b id="k-team">0</b></div>
   </section>
 
   <div class="grid2">
     <section class="panel" aria-labelledby="h-tl">
-      <header><h2 id="h-tl">Chronologie de la 1re année</h2><span class="label">Année collégiale 2025‑2026</span></header>
+      <header><h2 id="h-tl">Chronologie des projets</h2><span class="label">sept. 2025 → déc. 2026</span></header>
       <div class="tl-scroll"><div class="tl" id="timeline"></div></div>
     </section>
     <section class="panel" aria-labelledby="h-sk">
@@ -213,14 +214,43 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
 
 <script>
 (()=>{
-const MONTHS=["sept.","oct.","nov.","déc.","janv.","févr.","mars","avr."];
-// index de mois : 0 = sept. 2025 ... 7 = avr. 2026
+const MONTHS=["sept.","oct.","nov.","déc.","janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const LAST=MONTHS.length-1;
+// mai à août 2026 (vacances) ne sont pas affichés dans la chronologie
+const SHOWN=[0,1,2,3,4,5,6,7,12,13,14,15];
+const col=i=>SHOWN.indexOf(i);
+const NCOL=SHOWN.length;
+const yr=i=>i<4?2025:2026;
+// index de mois : 0 = sept. 2025 ... 15 = déc. 2026
 const P=[
- {slug:"surveillance-env",feat:true,title:"Surveillance environnementale IoT",sub:"ESP32 connecté au cloud",from:6,to:7,cats:["Embarqué","Réseaux & protocoles"],
+ {slug:"sante-connectee",feat:true,title:"Santé connectée",sub:"Station de triage IoT pour clinique",from:13,to:15,team:true,cats:["Embarqué","Web","Données"],
+  readout:[["4","appareils ESP32"],["13","tables PostgreSQL"],["< 1 min","par patient"],["3","rôles"]],
+  desc:"Une station de triage où le patient badge sa carte, se mesure, et retrouve ses valeurs dans son dossier en moins d'une minute, sans recopie manuelle.",
+  arch:[["Lecteur RFID · thermomètre · balance · toise"],["→"],["4 × ESP32",1],["Wi-Fi + HTTP"],["API REST Django",1],["→"],["PostgreSQL"],["→"],["Tableau de bord · Mon dossier"]],
+  stack:["ESP32","C++","RFID RC522","DS18B20","HX711","HC-SR04","Django","API REST","PostgreSQL","Python","Postman","Git"],
+  points:["4 ESP32, un par rôle : lecteur RFID, thermomètre (OLED), balance (écran LCD dont la couleur indique l'IMC) et toise à ultrasons","Chaque appareil envoie ses mesures à une API REST Django, qui vérifie chaque valeur (codes 201, 400, 409…)","Installation d'un appareil neuf par portail Wi-Fi et code d'activation, sans reprogrammation","Base PostgreSQL de 13 tables, plusieurs hôpitaux isolés et 3 rôles (administrateur, personnel, patient)","Calcul de l'IMC, alertes sur les valeurs anormales et tendance par régression linéaire","Première version avec Raspberry Pi, MQTT et Node-RED, puis migration vers l'API REST pour que chaque appareil sache si sa mesure est acceptée"],
+  repo:"https://github.com/dovoeho-romuald/sante-connectee"},
+ {slug:"station-soudage",title:"Station de soudage intelligente",sub:"Sécurité et contrôle d'accès IoT",from:14,to:15,team:true,cats:["Réseaux & protocoles","Embarqué"],
+  readout:[["5","étudiants"],["2","réseaux : Wi-Fi + LoRaWAN"],["4","lasers"]],
+  desc:"Une station de soudage qui compte les entrées et sorties, vérifie le port des lunettes de protection et peut couper le courant. Mon rôle : intégrateur du système.",
+  stack:["LoRaWAN","The Things Network","MQTT","Mosquitto","Node-RED","Raspberry Pi","ESP32","ESP32-CAM","Edge Impulse","MKR WAN 1310","Kasa","Alexa"],
+  points:["Comptage des entrées et sorties avec 4 lasers et un ESP32 ; une ESP32-CAM vérifie le port des lunettes avec un modèle d'IA (Edge Impulse)","Capteurs de porte, DHT22, lumière et mouvement sur Arduino MKR WAN 1310, transmis par LoRaWAN via The Things Network","Raspberry Pi avec Mosquitto et Node-RED, qui reçoit toutes les données et prend les décisions","Coupure du courant par prises Kasa et annonces vocales avec Alexa à chaque passage","Mon rôle : enregistrement de toutes les cartes LoRaWAN de la classe dans mon application TTN, lien TTN → Node-RED, flows Node-RED, intégration d'Alexa et des prises Kasa"]},
+ {slug:"thingsboard",title:"Supervision IIoT avec ThingsBoard",sub:"Raspberry Pi + ESP32",from:13,to:13,cats:["Plateformes IoT"],
+  readout:[["5","appareils"],["RPC","commande de l'ESP32"],["SMTP","alarmes par courriel"]],
+  desc:"Déploiement de ThingsBoard CE sur un Raspberry Pi et supervision d'un campus du CCNB modélisé en actifs et en appareils.",
+  stack:["ThingsBoard","Raspberry Pi","ESP32","MQTT","Chaînes de règles","SMTP"],
+  points:["Modélisation du campus : bâtiments, étages, locaux, relations et 5 appareils de mesure","Tableau de bord avec hiérarchie d'entités, jauges et graphiques de température et d'humidité","Chaînes de règles : télémétrie, calcul delta, alarmes et notifications par courriel","Commande à distance (RPC) d'un ESP32 via MQTT depuis le tableau de bord","Débogage des règles et journaux d'audit"]},
+ {slug:"aws-iot",title:"Tableau de bord IoT avec AWS",sub:"AWS IoT Core + CloudWatch",from:13,to:13,cats:["Plateformes IoT","Réseaux & protocoles"],
+  readout:[["TLS","certificats X.509"],["10 s","rafraîchissement"],["2","mesures"]],
+  desc:"Connexion d'un ESP32 avec capteur DHT22 à Amazon Web Services et visualisation des données en temps réel.",
+  stack:["AWS IoT Core","CloudWatch","IAM","ESP32","DHT22","MQTT","TLS","JSON"],
+  points:["Objet AWS IoT Core : certificats X.509, politique de sécurité et connexion MQTT chiffrée (TLS)","Publication de la température et de l'humidité en JSON sur un sujet MQTT","Règle IoT (requête SQL) vers Amazon CloudWatch, avec un rôle IAM dédié","Tableau de bord CloudWatch : jauges et historique, actualisé toutes les 10 secondes","Diagnostic d'une règle qui échouait sans message d'erreur"]},
+ {slug:"surveillance-env",title:"Surveillance environnementale IoT",sub:"ESP32 connecté au cloud",from:6,to:7,cats:["Embarqué","Réseaux & protocoles"],
   readout:[["4","mesures"],["5 s","rafraîchissement"],["HTTPS","transport"],["OLED","affichage local"]],
   desc:"Un ESP32 interroge une API Node.js déployée dans le cloud, calcule un statut NORMAL ou DANGER et l'affiche sur écran OLED, avec une LED d'alerte et un tableau de bord web embarqué.",
   stack:["ESP32","C++","PlatformIO","Node.js","Express","API REST","JSON","HTML","Bootstrap","Git"],
   points:["Requêtes HTTPS vers une API Express hébergée sur Render : température, humidité, bruit et mouvement","Analyse du JSON avec ArduinoJson et calcul automatique du statut","Écran OLED SSD1306 en I2C et LED d'alerte en cas de danger","Tableau de bord HTML/Bootstrap servi depuis la mémoire SPIFFS de l'ESP32","Boucle non bloquante (millis) et identifiants Wi-Fi gardés hors du dépôt Git"],
+  arch:[["Capteurs"],["→"],["API Node.js (cloud)"],["⇄ HTTPS"],["ESP32",1],["→"],["OLED + LED"],["·"],["Tableau de bord web"]],
   repo:"https://github.com/dovoeho-romuald/Surveillance-environnementale"},
  {slug:"supervision-locaux",title:"Supervision IoT des locaux du CCNB",sub:"Gestion de projet",from:0,to:1,team:true,cats:["Gestion de projet","Réseaux & protocoles"],
   readout:[["120","capteurs prévus"],["8","tâches au Gantt"],["3","types de capteurs"]],
@@ -274,12 +304,12 @@ document.getElementById("k-proj").textContent=P.length;
 
 // Timeline, dans l'ordre chronologique
 const tl=document.getElementById("timeline");
-let h='<div class="m first">Projet</div>'+MONTHS.map(m=>`<div class="m">${m}</div>`).join("");
+let h='<div class="m first">Projet</div>'+SHOWN.map(i=>`<div class="m${i===12?" gap":""}" title="${MONTHS[i]} ${yr(i)}">${MONTHS[i]}${i===0||i===4||i===12?`<br>${String(yr(i)).slice(2)}`:""}</div>`).join("");
 [...P].sort((a,b)=>a.from-b.from||a.to-b.to).forEach(p=>{
   h+=`<div class="name" title="${esc(p.title)}">${esc(p.title)}</div>`;
-  if(p.from>0)h+=`<div class="cell" style="grid-column:span ${p.from}"></div>`;
-  h+=`<div class="bar${p.feat?" feat":""}" style="grid-column:span ${p.to-p.from+1}" title="${MONTHS[p.from]} → ${MONTHS[p.to]}"></div>`;
-  if(p.to<7)h+=`<div class="cell" style="grid-column:span ${7-p.to}"></div>`;
+  if(col(p.from)>0)h+=`<div class="cell" style="grid-column:span ${col(p.from)}"></div>`;
+  h+=`<div class="bar${p.feat?" feat":""}" style="grid-column:span ${col(p.to)-col(p.from)+1}" title="${MONTHS[p.from]} → ${MONTHS[p.to]}"></div>`;
+  if(col(p.to)<NCOL-1)h+=`<div class="cell" style="grid-column:span ${NCOL-1-col(p.to)}"></div>`;
 });
 tl.innerHTML=h;
 
@@ -297,16 +327,16 @@ function renderFilters(){fEl.innerHTML=cats.map((c,i)=>`<button type="button" cl
 fEl.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;active=b.dataset.c;try{localStorage.setItem("rd-filter",active)}catch(err){}renderFilters();renderProjects()});
 
 // Projects
-const range=p=>p.from===p.to?`${MONTHS[p.from]} ${p.from<4?2025:2026}`:`${MONTHS[p.from]} ${p.from<4?2025:2026} – ${MONTHS[p.to]} ${p.to<4?2025:2026}`;
+const range=p=>p.from===p.to?`${MONTHS[p.from]} ${yr(p.from)}`:`${MONTHS[p.from]} ${yr(p.from)} – ${MONTHS[p.to]} ${yr(p.to)}`;
 function card(p){
   const ro=`<div class="readout">${p.readout.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>`;
   const meta=`<div class="meta"><span class="pill">${range(p)}</span>${p.cats.map(c=>`<span class="pill cat">${esc(c)}</span>`).join("")}${p.team?'<span class="pill team">Équipe</span>':""}</div>`;
   const stack=`<div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join("")}</div>`;
   const det=`<details${p.feat?" open":""}><summary>Détails du projet</summary><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`;
   const repo=p.repo?`<a class="repo" href="${p.repo}" target="_blank" rel="noopener">Code source sur GitHub →</a>`:"";
-  const topic=`<div class="topic">ccnb/iiot/2025-26/<em>${p.slug}</em></div>`;
+  const topic=`<div class="topic">ccnb/iiot/${p.from>=12?"2026-27":"2025-26"}/<em>${p.slug}</em></div>`;
   if(p.feat){
-    const arch=`<div class="arch" aria-label="Architecture"><span class="node">Capteurs</span><span class="wire">→</span><span class="node">API Node.js (cloud)</span><span class="wire">⇄ HTTPS</span><span class="node hl">ESP32</span><span class="wire">→</span><span class="node">OLED + LED</span><span class="wire">·</span><span class="node">Tableau de bord web</span></div>`;
+    const arch=p.arch?`<div class="arch" aria-label="Architecture">${p.arch.map(([t,hl],i)=>i%2?`<span class="wire">${esc(t)}</span>`:`<span class="node${hl?" hl":""}">${esc(t)}</span>`).join("")}</div>`:"";
     return `<article class="card feat">${topic}<div class="featgrid"><div style="display:grid;gap:12px;align-content:start"><div class="label" style="color:var(--copper)">Projet phare</div><h3>${esc(p.title)} <span style="color:var(--muted);font-weight:500">· ${esc(p.sub)}</span></h3>${meta}<p>${esc(p.desc)}</p>${arch}${stack}${repo}</div><div style="display:grid;gap:12px;align-content:start">${ro}${det}</div></div></article>`;
   }
   return `<article class="card">${topic}<h3>${esc(p.title)}</h3><div class="mono" style="color:var(--muted);margin-top:-6px">${esc(p.sub)}</div>${meta}${ro}<p>${esc(p.desc)}</p>${stack}${det}${repo}</article>`;
