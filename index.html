@@ -164,7 +164,6 @@ footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padd
       <span class="status"><i></i>Disponible · stage ou emploi étudiant</span>
       <div class="links">
         <a href="https://www.linkedin.com/in/romuald-dovoeho-aaba40327" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/dovoeho-romuald" target="_blank" rel="noopener">GitHub</a>
       </div>
       <span class="email">dovoeho@gmail.com</span>
       <span class="mono" style="color:var(--muted)">Bathurst, N.-B., Canada</span>
@@ -228,8 +227,7 @@ const P=[
   desc:"Une station de triage où le patient badge sa carte, se mesure, et retrouve ses valeurs dans son dossier en moins d'une minute, sans recopie manuelle.",
   arch:[["Lecteur RFID · thermomètre · balance · toise"],["→"],["4 × ESP32",1],["Wi-Fi + HTTP"],["API REST Django",1],["→"],["PostgreSQL"],["→"],["Tableau de bord · Mon dossier"]],
   stack:["ESP32","C++","RFID RC522","DS18B20","HX711","HC-SR04","Django","API REST","PostgreSQL","Python","Postman","Git"],
-  points:["4 ESP32, un par rôle : lecteur RFID, thermomètre (OLED), balance (écran LCD dont la couleur indique l'IMC) et toise à ultrasons","Chaque appareil envoie ses mesures à une API REST Django, qui vérifie chaque valeur (codes 201, 400, 409…)","Installation d'un appareil neuf par portail Wi-Fi et code d'activation, sans reprogrammation","Base PostgreSQL de 13 tables, plusieurs hôpitaux isolés et 3 rôles (administrateur, personnel, patient)","Calcul de l'IMC, alertes sur les valeurs anormales et tendance par régression linéaire","Première version avec Raspberry Pi, MQTT et Node-RED, puis migration vers l'API REST pour que chaque appareil sache si sa mesure est acceptée"],
-  repo:"https://github.com/dovoeho-romuald/sante-connectee"},
+  points:["4 ESP32, un par rôle : lecteur RFID, thermomètre (OLED), balance (écran LCD dont la couleur indique l'IMC) et toise à ultrasons","Chaque appareil envoie ses mesures à une API REST Django, qui vérifie chaque valeur (codes 201, 400, 409…)","Installation d'un appareil neuf par portail Wi-Fi et code d'activation, sans reprogrammation","Base PostgreSQL de 13 tables, plusieurs hôpitaux isolés et 3 rôles (administrateur, personnel, patient)","Calcul de l'IMC, alertes sur les valeurs anormales et tendance par régression linéaire","Première version avec Raspberry Pi, MQTT et Node-RED, puis migration vers l'API REST pour que chaque appareil sache si sa mesure est acceptée"]},
  {slug:"station-soudage",title:"Station de soudage intelligente",sub:"Sécurité et contrôle d'accès IoT",from:14,to:15,team:true,cats:["Réseaux & protocoles","Embarqué"],
   readout:[["5","étudiants"],["2","réseaux : Wi-Fi + LoRaWAN"],["4","lasers"]],
   desc:"Une station de soudage qui compte les entrées et sorties, vérifie le port des lunettes de protection et peut couper le courant. Mon rôle : intégrateur du système.",
@@ -250,8 +248,7 @@ const P=[
   desc:"Un ESP32 interroge une API Node.js déployée dans le cloud, calcule un statut NORMAL ou DANGER et l'affiche sur écran OLED, avec une LED d'alerte et un tableau de bord web embarqué.",
   stack:["ESP32","C++","PlatformIO","Node.js","Express","API REST","JSON","HTML","Bootstrap","Git"],
   points:["Requêtes HTTPS vers une API Express hébergée sur Render : température, humidité, bruit et mouvement","Analyse du JSON avec ArduinoJson et calcul automatique du statut","Écran OLED SSD1306 en I2C et LED d'alerte en cas de danger","Tableau de bord HTML/Bootstrap servi depuis la mémoire SPIFFS de l'ESP32","Boucle non bloquante (millis) et identifiants Wi-Fi gardés hors du dépôt Git"],
-  arch:[["Capteurs"],["→"],["API Node.js (cloud)"],["⇄ HTTPS"],["ESP32",1],["→"],["OLED + LED"],["·"],["Tableau de bord web"]],
-  repo:"https://github.com/dovoeho-romuald/Surveillance-environnementale"},
+  arch:[["Capteurs"],["→"],["API Node.js (cloud)"],["⇄ HTTPS"],["ESP32",1],["→"],["OLED + LED"],["·"],["Tableau de bord web"]]},
  {slug:"supervision-locaux",title:"Supervision IoT des locaux du CCNB",sub:"Gestion de projet",from:0,to:1,team:true,cats:["Gestion de projet","Réseaux & protocoles"],
   readout:[["120","capteurs prévus"],["8","tâches au Gantt"],["3","types de capteurs"]],
   desc:"Conception en équipe d'une solution de surveillance de la température, de l'humidité et du monoxyde de carbone dans des locaux.",
@@ -333,7 +330,7 @@ function card(p){
   const meta=`<div class="meta"><span class="pill">${range(p)}</span>${p.cats.map(c=>`<span class="pill cat">${esc(c)}</span>`).join("")}${p.team?'<span class="pill team">Équipe</span>':""}</div>`;
   const stack=`<div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join("")}</div>`;
   const det=`<details${p.feat?" open":""}><summary>Détails du projet</summary><ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`;
-  const repo=p.repo?`<a class="repo" href="${p.repo}" target="_blank" rel="noopener">Code source sur GitHub →</a>`:"";
+  const repo=`<div class="repo" style="color:var(--muted)">GitHub et références disponibles sur demande.</div>`;
   const topic=`<div class="topic">ccnb/iot/${p.from>=12?"2026-27":"2025-26"}/<em>${p.slug}</em></div>`;
   if(p.feat){
     const arch=p.arch?`<div class="arch" aria-label="Architecture">${p.arch.map(([t,hl],i)=>i%2?`<span class="wire">${esc(t)}</span>`:`<span class="node${hl?" hl":""}">${esc(t)}</span>`).join("")}</div>`:"";
